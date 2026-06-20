@@ -1,0 +1,43 @@
+[package]
+name = "wttrbar"
+version = "1.0.0"
+edition = "2021"
+authors = ["wttrbar contributors"]
+description = "Barra de status climática que usa wttr.in para waybar e similares"
+license = "MIT"
+repository = "https://github.com/example/wttrbar"
+keywords = ["weather", "waybar", "cli", "wttr"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+# HTTP client para requisições à API
+reqwest = { version = "0.11", features = ["blocking", "json"] }
+
+# Parsing de argumentos de linha de comando
+clap = { version = "4.4", features = ["derive"] }
+
+# Serialização/desserialização JSON
+serde_json = "1.0"
+
+# Manipulação de datas e horários
+chrono = { version = "0.4", features = ["locale"] }
+
+# Tokio runtime (necessário para reqwest)
+tokio = { version = "1", features = ["rt-multi-thread"] }
+
+[dev-dependencies]
+# Testes unitários
+criterion = "0.5"
+
+[[bin]]
+name = "wttrbar"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
